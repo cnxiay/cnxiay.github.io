@@ -47,7 +47,9 @@ window.PROFILE_DATA = {
         "institutionZh": "马来亚大学",
         "period": "Current",
         "periodZh": "现任",
-        "location": "Kuala Lumpur, Malaysia"
+        "location": "Kuala Lumpur, Malaysia",
+        "description": "Research in deep ensemble learning and computer vision.",
+        "descriptionZh": "研究方向为深度集成学习与计算机视觉。"
       },
       {
         "title": "Faculty Member · Digitalization Department",

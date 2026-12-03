@@ -595,6 +595,32 @@ h1 {
   border-radius: 50%;
   background: var(--accent);
 }
+.cv-experience-list { display: grid; gap: 10px; }
+.cv-experience-list .cv-entry {
+  grid-template: "role dates" / minmax(0, 1fr) minmax(125px, max-content);
+  align-items: start;
+  gap: 10px 24px;
+  padding: 16px 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.cv-experience-list .cv-entry:first-child {
+  border-inline-start: 3px solid var(--accent);
+  background: linear-gradient(120deg, var(--accent-soft), var(--surface) 72%);
+}
+.cv-experience-list .cv-entry-body { grid-area: role; }
+.cv-experience-list .cv-entry-date { grid-area: dates; text-align: end; }
+.cv-experience-list .cv-period {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+}
+.cv-experience-list .cv-institution { font-size: 14px; font-weight: 550; }
 @media (max-width: 790px) {
   .cv-overview { grid-template-columns: minmax(0, 1fr); }
 }
@@ -611,6 +637,12 @@ h1 {
   .cv-location { display: inline; margin-inline-start: 8px; }
   .cv-education-timeline .cv-entry-body { padding-inline-start: 13px; }
   .cv-education-timeline .cv-entry-body::before { inset-inline-start: -4px; }
+  .cv-experience-list .cv-entry {
+    grid-template: "dates" "role" / minmax(0, 1fr);
+    padding: 14px 15px;
+  }
+  .cv-experience-list .cv-entry-date { text-align: start; }
+  .cv-experience-list .cv-period { margin-bottom: 0; }
 }
 @media(max-width:1100px){.header-inner,.page-shell,.footer-inner{width:calc(100% - 64px)}.about-section{gap:32px;padding:32px}.desktop-nav a{padding-inline:8px}}
 @media(max-width:850px){.desktop-nav{display:none}.header-inner{min-height:64px}.header-actions{margin-left:auto;border-left:0;padding-left:0}.mobile-menu-toggle{display:grid}.mobile-nav:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px 25px;border-top:1px solid var(--line);padding:16px 32px 20px;font-size:15px}.mobile-nav a{padding:6px 8px;border-radius:6px}.about-section{grid-template-columns:minmax(0,1fr) 176px;gap:24px;padding:26px}.role{font-size:18px}.research-directions > div{padding:16px}.featured-paper--illustrated{grid-template-columns:minmax(0,1fr);gap:16px}.paper-figure{max-width:520px}.content-section{padding-top:55px}.section-heading h2{font-size:34px}.paper-title{font-size:18px}}
