@@ -415,7 +415,6 @@ window.PROFILE_DATA = {
       "file": "发明专利/2026年基于多模态证据融合的谣言检测方法和系统.pdf",
       "researchOrder": 2,
       "grantedOn": "2026-02-13",
-      "inventorRole": "First inventor (1 of 4)",
       "inventors": [
         [
           "Xia Yan",
@@ -443,7 +442,6 @@ window.PROFILE_DATA = {
       "file": "发明专利/2026年基于句法语义融合的情感元组抽取方法及系统.pdf",
       "researchOrder": 3,
       "grantedOn": "2026-02-03",
-      "inventorRole": "Second inventor (2 of 3)",
       "inventors": [
         [
           "Luo Jinguang",
@@ -467,7 +465,6 @@ window.PROFILE_DATA = {
       "file": "发明专利/2025年情感分析模型训练方法、装置、存储介质及电子设备.pdf",
       "researchOrder": 1,
       "grantedOn": "2025-05-30",
-      "inventorRole": "First inventor (1 of 6)",
       "inventors": [
         [
           "Xia Yan",

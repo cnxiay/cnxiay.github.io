@@ -42,19 +42,23 @@
     });
     return links.length ? `<div class="paper-links">${links.join("")}</div>` : "";
   };
+  const expandableNames = (names, id, limit, noun) => {
+    const extra = names.length - limit;
+    if (extra <= 0) return names.join(", ");
+    const panel = esc(id);
+    const label = `Show ${extra} more ${extra === 1 ? noun : `${noun}s`}`;
+    return `${names.slice(0, limit).join(", ")}<span id="${panel}" hidden>, ${names.slice(limit).join(", ")}</span> <button type="button" class="authors-toggle" data-authors-toggle="${label}" data-name-kind="${noun}" aria-label="${label}" aria-controls="${panel}" aria-expanded="false">more</button>`;
+  };
   const paperAuthors = paper => {
     if (!paper.authors?.length) return "";
     const marker = data.authorRoleMarks[paper.role];
     const authors = paper.authors.map(name => {
       if (name !== "Yan Xia") return esc(name);
-      const suffix = marker ? `<sup class="paper-author-mark">${esc(marker)}</sup>` : "";
-      return `<strong>Yan Xia${suffix}</strong>`;
+      if (!marker) return "<strong>Yan Xia</strong>";
+      const roleId = `author-role-${esc(paper.id)}`;
+      return `<strong class="paper-author-with-role" tabindex="0" aria-describedby="${roleId}">Yan Xia<sup class="paper-author-mark" aria-hidden="true">${esc(marker)}</sup><span class="paper-author-tooltip" id="${roleId}" role="tooltip">${esc(paper.role)}</span></strong>`;
     });
-    const extra = authors.length - 4;
-    if (extra <= 0) return `<p class="paper-authors">${authors.join(", ")}</p>`;
-    const id = `authors-${esc(paper.id)}`;
-    const label = `Show ${extra} more ${extra === 1 ? "author" : "authors"}`;
-    return `<p class="paper-authors">${authors.slice(0, 4).join(", ")}<span id="${id}" hidden>, ${authors.slice(4).join(", ")}</span> <button type="button" class="authors-toggle" data-authors-toggle="${label}" aria-label="${label}" aria-controls="${id}" aria-expanded="false">more</button></p>`;
+    return `<p class="paper-authors">${expandableNames(authors, `authors-${paper.id}`, 4, "author")}</p>`;
   };
   const paperMeta = paper => {
     const showYear = paper.year && !paper.venue?.endsWith(` ${paper.year}`);
@@ -179,10 +183,13 @@
     }
   };
   const patentText = (english, chinese) => `<span data-patent-text data-english="${esc(english)}" data-chinese="${esc(chinese)}">${esc(english)}</span>`;
-  const patentInventors = patent => patent.inventors.map(([english, chinese]) => {
-    const name = patentText(english, chinese);
-    return english === "Xia Yan" ? `<strong>${name}</strong>` : name;
-  }).join(", ");
+  const patentInventors = patent => {
+    const inventors = patent.inventors.map(([english, chinese]) => {
+      const name = patentText(english, chinese);
+      return english === "Xia Yan" ? `<strong>${name}</strong>` : name;
+    });
+    return expandableNames(inventors, `inventors-${patent.researchOrder}`, 3, "inventor");
+  };
   const patentGroup = {
     id: "patents",
     heading: "Invention patents",
@@ -196,10 +203,9 @@
         <div class="publication-record-description">
           <h3 class="paper-title">${patentText(patent.title, patent.titleZh)}</h3>
           <p class="paper-authors patent-inventors">${patentInventors(patent)}</p>
-          <div class="publication-record-meta">
-            <span class="publication-venue">Patent No. <span class="record-number">${esc(patent.number)}</span></span>
+          <div class="patent-meta">
+            <span class="patent-number">Patent No. <strong class="record-number">${esc(patent.number)}</strong></span>
             <span>Granted ${workDate(patent)}</span>
-            <span>${esc(patent.inventorRole)}</span>
           </div>
         </div>
         <div class="paper-links">${documentLink(patent, `${lineIcon("pdf")}Patent PDF`, "paper-link")}</div>
@@ -230,7 +236,7 @@
     const expanded = authors.hidden;
     authors.hidden = !expanded;
     button.setAttribute("aria-expanded", String(expanded));
-    button.setAttribute("aria-label", expanded ? "Show fewer authors" : button.dataset.authorsToggle);
+    button.setAttribute("aria-label", expanded ? `Show fewer ${button.dataset.nameKind}s` : button.dataset.authorsToggle);
     button.textContent = expanded ? "less" : "more";
   });
   const dialog = $("#document-dialog");

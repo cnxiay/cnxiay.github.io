@@ -241,6 +241,7 @@ h1 {
 }
 .paper-title { margin: 0; font-size: 20px; line-height: 1.45; font-weight: 600; }
 .paper-authors {
+  position: relative;
   margin-top: 7px;
   font-size: 15px;
   line-height: 1.6;
@@ -266,6 +267,29 @@ h1 {
 }
 .featured-paper--illustrated .paper-venue { background: var(--accent); color: var(--on-accent); }
 .paper-author-mark { margin-inline-start: 1px; font-size: .8em; line-height: 0; }
+.paper-author-with-role { white-space: nowrap; }
+.paper-author-with-role:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.paper-author-tooltip {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: calc(100% + 5px);
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--heading);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  pointer-events: none;
+  white-space: normal;
+  visibility: hidden;
+}
+.paper-author-with-role:hover .paper-author-tooltip,
+.paper-author-with-role:focus-visible .paper-author-tooltip { visibility: visible; }
 .paper-metrics {
   display: flex;
   flex-wrap: wrap;
@@ -432,6 +456,11 @@ h1 {
   .publication-sort { display: none; }
 }
 .paper-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+.paper-links > a:is([href*="sci-hub." i], [href*="sci.hub." i]) {
+  order: 1;
+  align-self: center;
+  margin-inline-start: auto;
+}
 .paper-link {
   display: inline-flex;
   align-items: center;
@@ -466,6 +495,40 @@ h1 {
 }
 .patent-toggle:hover { border-color: var(--accent); background: var(--accent-soft); }
 .record-number { font-variant-numeric: tabular-nums; color: var(--heading); }
+#works-patents {
+  display: grid;
+  gap: 10px;
+  padding-top: 13px;
+}
+.work-catalogue--plain .patent-record {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.patent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 11px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.patent-number {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+}
+.patent-number strong { color: var(--accent); }
+.patent-record .paper-link { white-space: nowrap; }
+@media (max-width: 575px) {
+  .work-catalogue--plain .patent-record { grid-template-columns: minmax(0, 1fr); }
+}
 
 .site-footer {
   margin-top: clamp(36px, 6vw, 60px);
