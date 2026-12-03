@@ -6,7 +6,7 @@
 
   $("#cv-contact").innerHTML = `
     <dt>Name</dt><dd>Yan Xia</dd>
-    <dt>Position</dt><dd>PhD Student in Computer Science, Universiti Malaya</dd>
+    <dt>Research interests</dt><dd>${esc(data.cv.researchInterests)}</dd>
     <dt>Email</dt><dd><a href="mailto:${esc(data.email)}">${esc(data.email)}</a></dd>
     <dt>Profiles</dt><dd class="cv-contact-profiles">
       <a href="https://scholar.google.com/citations?user=37cHnNcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">${icon("scholar")}Google Scholar</a>
@@ -24,6 +24,7 @@
       <div class="cv-entry-body">
         <h3>${esc(item.title)}</h3>
         <p class="cv-institution">${esc(item.institution)}</p>
+        ${item.researchFocus ? `<p class="cv-description">Research focus · ${esc(item.researchFocus)}</p>` : ""}
         ${item.description ? `<p class="cv-description">${esc(item.description)}</p>` : ""}
       </div>
     </article>`).join("");

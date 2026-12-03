@@ -7,6 +7,7 @@ window.PROFILE_DATA = {
     "Co-first author": "+"
   },
   "cv": {
+    "researchInterests": "Natural language processing, sentiment analysis, and multimodal learning",
     "education": [
       {
         "title": "PhD in Computer Science",
@@ -16,7 +17,7 @@ window.PROFILE_DATA = {
         "period": "2024–Present",
         "periodZh": "2024 年至今",
         "location": "Kuala Lumpur, Malaysia",
-        "description": "Research in natural language processing, sentiment analysis, and multimodal learning."
+        "researchFocus": "Natural language processing, sentiment analysis, and multimodal learning"
       },
       {
         "title": "Master of Engineering in Computer Technology",
@@ -26,7 +27,7 @@ window.PROFILE_DATA = {
         "period": "2016–2018",
         "periodZh": "2016–2018 年",
         "location": "Huainan, China",
-        "description": "Thesis: Application of Asymmetric Encryption Algorithms in Identity Authentication."
+        "researchFocus": "Asymmetric cryptography and identity authentication"
       },
       {
         "title": "Bachelor of Science in Computer Science and Technology",
