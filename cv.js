@@ -9,12 +9,11 @@
     <dt>Research interests</dt><dd>${esc(data.cv.researchInterests)}</dd>
     <dt>Email</dt><dd><a href="mailto:${esc(data.email)}">${esc(data.email)}</a></dd>
     <dt>Profiles</dt><dd class="cv-contact-profiles">
-      <a href="https://scholar.google.com/citations?user=37cHnNcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">${icon("scholar")}Google Scholar</a>
-      <a href="https://github.com/xiay9" target="_blank" rel="noopener noreferrer">${icon("github")}GitHub</a>
-      <a href="https://orcid.org/0009-0006-3559-4680" target="_blank" rel="noopener noreferrer">${icon("orcid")}ORCID</a>
+      ${data.academicProfiles.map(profile => `<a href="${esc(profile.href)}" target="_blank" rel="noopener noreferrer">${icon(profile.icon)}${esc(profile.name)}</a>`).join("")}
       ${data.linkedin ? `<a href="${esc(data.linkedin)}" target="_blank" rel="noopener noreferrer">${icon("linkedin")}LinkedIn</a>` : ""}
     </dd>
   `;
+  $("#cv-summary").textContent = data.cv.summary;
   const entries = items => items.map(item => `
     <article class="cv-entry">
       <div class="cv-entry-date">

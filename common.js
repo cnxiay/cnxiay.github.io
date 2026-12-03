@@ -265,9 +265,7 @@
     documentTrigger?.focus();
   });
   const links = [
-    {name:"Google Scholar",icon:"scholar",href:"https://scholar.google.com/citations?user=37cHnNcAAAAJ&hl=en"},
-    {name:"GitHub",icon:"github",href:"https://github.com/xiay9"},
-    {name:"ORCID",icon:"orcid",href:"https://orcid.org/0009-0006-3559-4680"},
+    ...data.academicProfiles,
     {name:"Email",icon:"email",href:`mailto:${data.email}`}
   ];
   if (data.linkedin) links.push({name:"LinkedIn",icon:"linkedin",href:data.linkedin});

@@ -1,6 +1,23 @@
 window.PROFILE_DATA = {
   "email": "23072126@siswa.um.edu.my",
   "linkedin": "",
+  "academicProfiles": [
+    {
+      "name": "Google Scholar",
+      "icon": "scholar",
+      "href": "https://scholar.google.com/citations?user=37cHnNcAAAAJ&hl=en"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "href": "https://github.com/xiay9"
+    },
+    {
+      "name": "ORCID",
+      "icon": "orcid",
+      "href": "https://orcid.org/0009-0006-3559-4680"
+    }
+  ],
   "authorRoleMarks": {
     "Corresponding author": "*",
     "Co-corresponding author": "*",
@@ -8,6 +25,9 @@ window.PROFILE_DATA = {
   },
   "cv": {
     "researchInterests": "Natural language processing, sentiment analysis, and multimodal learning",
+    "researchInterestsZh": "自然语言处理、情感分析与多模态学习",
+    "summary": "I am pursuing a PhD in Computer Science at Universiti Malaya, where I also work as a graduate research assistant. My research focuses on natural language processing, structured sentiment extraction, emotion causality, and multimodal learning. At Suzhou University of Technology, I work in the Digitalization Department on website maintenance and data analysis.",
+    "summaryZh": "我在马来亚大学攻读计算机科学博士学位，同时担任研究助理。我的研究方向包括自然语言处理、结构化情感抽取、情绪因果和多模态学习。我也在苏州工学院数字化处从事网站维护和数据分析工作。",
     "education": [
       {
         "title": "PhD in Computer Science",
@@ -17,7 +37,9 @@ window.PROFILE_DATA = {
         "period": "2024–Present",
         "periodZh": "2024 年至今",
         "location": "Kuala Lumpur, Malaysia",
-        "researchFocus": "Natural language processing, sentiment analysis, and multimodal learning"
+        "locationZh": "马来西亚吉隆坡",
+        "researchFocus": "Natural language processing, sentiment analysis, and multimodal learning",
+        "researchFocusZh": "自然语言处理、情感分析与多模态学习"
       },
       {
         "title": "Master of Engineering in Computer Technology",
@@ -27,7 +49,9 @@ window.PROFILE_DATA = {
         "period": "2016–2018",
         "periodZh": "2016–2018 年",
         "location": "Huainan, China",
-        "researchFocus": "Asymmetric cryptography and identity authentication"
+        "locationZh": "中国淮南",
+        "researchFocus": "Asymmetric cryptography and identity authentication",
+        "researchFocusZh": "非对称密码学与身份认证"
       },
       {
         "title": "Bachelor of Science in Computer Science and Technology",
@@ -36,7 +60,8 @@ window.PROFILE_DATA = {
         "institutionZh": "南京晓庄学院",
         "period": "2012–2016",
         "periodZh": "2012–2016 年",
-        "location": "Nanjing, China"
+        "location": "Nanjing, China",
+        "locationZh": "中国南京"
       }
     ],
     "experience": [
@@ -48,6 +73,7 @@ window.PROFILE_DATA = {
         "period": "Current",
         "periodZh": "现任",
         "location": "Kuala Lumpur, Malaysia",
+        "locationZh": "马来西亚吉隆坡",
         "description": "Research in deep ensemble learning and computer vision.",
         "descriptionZh": "研究方向为深度集成学习与计算机视觉。"
       },
@@ -59,6 +85,7 @@ window.PROFILE_DATA = {
         "period": "2020–Present",
         "periodZh": "2020 年至今",
         "location": "Suzhou, China",
+        "locationZh": "中国苏州",
         "description": "Website maintenance and data analysis for higher education digitalization.",
         "descriptionZh": "负责网站维护、数据分析等高校数字化建设工作。"
       },
@@ -70,6 +97,7 @@ window.PROFILE_DATA = {
         "period": "2018–2019",
         "periodZh": "2018–2019 年",
         "location": "Suzhou, China",
+        "locationZh": "中国苏州",
         "description": "Website development.",
         "descriptionZh": "负责网站开发。"
       }
