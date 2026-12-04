@@ -97,6 +97,7 @@ h1 {
 .role a { font-size: 17px; font-weight: 600; }
 .arrow { margin-left: 6px; font-size: 13px; }
 .bio { max-width: 70ch; margin-top: 22px; font-size: 17px; line-height: 1.72; }
+.bio h2 { margin-bottom: 6px; color: var(--accent); font-size: 14px; font-weight: 650; letter-spacing: .08em; line-height: 1.4; }
 .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 19px; font-size: 14px; }
 .social-link { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; color: var(--text); font-weight: 500; }
 .social-link:hover { color: var(--accent); text-decoration: none; }
@@ -597,7 +598,6 @@ h1 {
 .cv-contact-card h1 { margin: 0; }
 .cv-main p { max-width: 76ch; }
 .cv-summary-card p { font-size: 16px; line-height: 1.68; }
-.cv-summary-card p + p { margin-top: 10px; }
 .cv-contact {
   display: grid;
   grid-area: contact;
