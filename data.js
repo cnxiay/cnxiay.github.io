@@ -26,7 +26,7 @@ window.PROFILE_DATA = {
   "cv": {
     "researchInterests": "Natural language processing, sentiment analysis, and multimodal learning",
     "researchInterestsZh": "自然语言处理、情感分析与多模态学习",
-    "summary": "I am pursuing a PhD in Computer Science at Universiti Malaya, where I also work as a graduate research assistant. My research focuses on natural language processing, structured sentiment extraction, emotion causality, and multimodal learning. At Suzhou University of Technology, I work in the Digitalization Department on website maintenance and data analysis.",
+    "summary": "Yan Xia is a PhD candidate in Computer Science at Universiti Malaya, Malaysia. Her research focuses on natural language processing (NLP) and sentiment analysis, particularly aspect-based sentiment analysis, structured sentiment extraction, and emotion-cause pair extraction.\n\nShe also serves as a Graduate Research Assistant (GRA) in the Department of Artificial Intelligence, contributing to research on deep ensemble learning and its applications in computer vision.\n\nHer publications include papers at ACL 2026 (main conference) and in leading international journals such as Computer Science Review, Applied Intelligence, Journal of Intelligent Information Systems, and Data Intelligence.",
     "summaryZh": "我在马来亚大学攻读计算机科学博士学位，同时担任研究助理。我的研究方向包括自然语言处理、结构化情感抽取、情绪因果和多模态学习。我也在苏州工学院数字化处从事网站维护和数据分析工作。",
     "education": [
       {

@@ -13,7 +13,8 @@
       ${data.linkedin ? `<a href="${esc(data.linkedin)}" target="_blank" rel="noopener noreferrer">${icon("linkedin")}LinkedIn</a>` : ""}
     </dd>
   `;
-  $("#cv-summary").textContent = data.cv.summary;
+  $("#cv-summary").innerHTML = data.cv.summary.split(/\n\s*\n/)
+    .map(paragraph => `<p>${esc(paragraph)}</p>`).join("");
   const entries = items => items.map(item => `
     <article class="cv-entry">
       <div class="cv-entry-date">
