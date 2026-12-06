@@ -6,6 +6,15 @@
   renderWorkGroups(catalogue, [...publicationGroups("research-paper", true), patentGroup], {sortAll: sort});
 
   catalogue.addEventListener("click", async event => {
+    const abstractToggle = event.target.closest("[data-abstract-toggle]");
+    if (abstractToggle) {
+      const expanded = abstractToggle.getAttribute("aria-expanded") === "false";
+      const abstract = document.getElementById(abstractToggle.getAttribute("aria-controls"));
+      abstract.classList.toggle("paper-abstract-text--collapsed", !expanded);
+      abstractToggle.setAttribute("aria-expanded", String(expanded));
+      abstractToggle.textContent = expanded ? "Show less" : "Show more";
+      return;
+    }
     const button = event.target.closest("[data-bib-src]");
     if (!button) return;
     const panel = document.getElementById(button.getAttribute("aria-controls"));

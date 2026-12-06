@@ -89,22 +89,29 @@
     if (date.length === 10) label = (useMonth ? monthFormat : dayFormat).format(new Date(date));
     return `<time datetime="${esc(date)}">${esc(label)}</time>`;
   };
-  const publicationRecord = (paper, paperClass, compact) => {
+  const publicationRecord = (paper, paperClass, compact, journal) => {
     const titleTag = compact ? "h3" : "h4";
     const previewBib = compact && paper.bib && location.protocol !== "file:";
     const venue = compact ? paper.bibliographicVenue || paper.venue : paper.venue;
+    const venueLabel = venue ? `<span class="publication-venue">${esc(venue)}</span>` : "";
+    const abstractId = `abstract-${esc(paper.id)}`;
     return `
     <article class="publication-record ${paperClass}" id="publication-${esc(paper.id)}">
       <div class="publication-record-description">
         <${titleTag} class="paper-title">${esc(paper.title)}</${titleTag}>
         ${paperAuthors(paper)}
-        <div class="publication-record-meta">
-          ${compact
-            ? `<span><span class="publication-venue">${esc(venue)}</span>${venue ? ", " : ""}${workDate(paper, true)}</span>`
-            : `${venue ? `<span class="publication-venue">${esc(venue)}</span>` : ""}${workDate(paper)}`}
-        </div>
-        ${paperMetrics(paper)}
+        ${journal ? `<div class="journal-date">${workDate(paper, true)}</div>
+          <div class="journal-metadata">${venueLabel}${paperMetrics(paper)}</div>`
+          : `<div class="publication-record-meta">
+              ${compact ? `<span>${venueLabel}${venue ? ", " : ""}${workDate(paper, true)}</span>`
+                : `${venueLabel}${workDate(paper)}`}
+            </div>
+            ${paperMetrics(paper)}`}
       </div>
+      ${journal && paper.abstract ? `<section class="paper-abstract" aria-label="Abstract">
+        <p class="paper-abstract-text paper-abstract-text--collapsed" id="${abstractId}">${esc(paper.abstract)}</p>
+        <button type="button" class="paper-abstract-toggle" data-abstract-toggle aria-expanded="false" aria-controls="${abstractId}">Show more</button>
+      </section>` : ""}
       ${paperLinks(paper, previewBib)}
       ${previewBib ? `<div class="bib-preview" id="bib-${esc(paper.id)}" hidden>
         <pre><code></code></pre>
@@ -122,7 +129,7 @@
     id: group.id,
     heading: group.heading,
     entries: group.papers,
-    render: paper => publicationRecord(paper, paperClass, compact)
+    render: paper => publicationRecord(paper, paperClass, compact, compact && group.id === "journals")
   }));
   const renderWorkGroups = (container, groups, {sortAll, headingTag = sortAll ? "h2" : "h3"} = {}) => {
     container.innerHTML = groups.map(group => {

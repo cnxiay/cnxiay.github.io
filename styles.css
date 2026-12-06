@@ -542,6 +542,62 @@ h1 {
 .research-paper .publication-record-meta,
 .research-paper .paper-metrics { display: inline-flex; margin-top: 3px; vertical-align: baseline; }
 .research-paper .publication-venue { font-weight: 400; }
+.journal-date { margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.journal-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+.research-paper .journal-metadata .publication-venue {
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.research-paper .journal-metadata .paper-metrics { gap: 5px; margin: 0; }
+.journal-metadata .paper-metrics > * {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.journal-metadata .paper-metrics > .jcr-quartile { background: var(--accent); color: var(--on-accent); }
+.paper-abstract { max-width: 94ch; margin-top: 5px; font-size: 14px; line-height: 1.55; }
+.paper-abstract-text { overflow-wrap: anywhere; }
+.paper-abstract-text--collapsed {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.paper-abstract-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 3px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.paper-abstract-toggle:hover { text-decoration: underline; }
+.paper-abstract-toggle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.paper-abstract-toggle[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
 .research-paper .paper-links { gap: 2px 12px; }
 .research-paper .paper-link { min-height: 32px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; }
 .research-paper .paper-link:hover { text-decoration: underline; }
