@@ -447,7 +447,6 @@ window.PROFILE_DATA = {
       "title": "Multimodal Evidence Fusion for Rumor Detection",
       "number": "ZL 2025 1 1613479.0",
       "titleZh": "基于多模态证据融合的谣言检测方法和系统",
-      "file": "发明专利/2026年基于多模态证据融合的谣言检测方法和系统.pdf",
       "researchOrder": 2,
       "grantedOn": "2026-02-13",
       "inventors": [
@@ -474,7 +473,6 @@ window.PROFILE_DATA = {
       "title": "Sentiment Tuple Extraction with Syntax–Semantic Fusion",
       "number": "ZL 2025 1 1476916.9",
       "titleZh": "基于句法语义融合的情感元组抽取方法及系统",
-      "file": "发明专利/2026年基于句法语义融合的情感元组抽取方法及系统.pdf",
       "researchOrder": 3,
       "grantedOn": "2026-02-03",
       "inventors": [
@@ -497,7 +495,6 @@ window.PROFILE_DATA = {
       "title": "Sentiment Analysis Model Training Method, Device, Storage Medium, and Electronic Equipment",
       "number": "ZL 2025 1 0258501.8",
       "titleZh": "情感分析模型训练方法、装置、存储介质及电子设备",
-      "file": "发明专利/2025年情感分析模型训练方法、装置、存储介质及电子设备.pdf",
       "researchOrder": 1,
       "grantedOn": "2025-05-30",
       "inventors": [

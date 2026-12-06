@@ -72,7 +72,7 @@
     const {index, quartile, impactFactor} = paper.metrics;
     return `<div class="paper-metrics">
       <span>${esc(index)}</span>
-      <span>IF ${esc(impactFactor)}</span>
+      <span class="impact-factor">IF ${esc(impactFactor)}</span>
       <strong class="jcr-quartile">JCR ${esc(quartile)}</strong>
     </div>`;
   };
@@ -99,9 +99,9 @@
     <article class="publication-record ${paperClass}" id="publication-${esc(paper.id)}">
       <div class="publication-record-description">
         <${titleTag} class="paper-title">${esc(paper.title)}</${titleTag}>
+        ${journal ? `<div class="journal-metadata">${venueLabel}${paperMetrics(paper)}</div>` : ""}
         ${paperAuthors(paper)}
-        ${journal ? `<div class="journal-date">${workDate(paper, true)}</div>
-          <div class="journal-metadata">${venueLabel}${paperMetrics(paper)}</div>`
+        ${journal ? `<div class="journal-date">${workDate(paper, true)}</div>`
           : `<div class="publication-record-meta">
               ${compact ? `<span>${venueLabel}${venue ? ", " : ""}${workDate(paper, true)}</span>`
                 : `${venueLabel}${workDate(paper)}`}
@@ -215,7 +215,6 @@
             <span>Granted ${workDate(patent)}</span>
           </div>
         </div>
-        <div class="paper-links">${documentLink(patent, `${lineIcon("pdf")}Patent PDF`, "paper-link")}</div>
       </article>`
   };
   const bindPatentToggle = button => {

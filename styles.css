@@ -547,27 +547,22 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  margin-top: 6px;
+  gap: 4px 9px;
+  margin-block: 4px 5px;
 }
-.research-paper .journal-metadata .publication-venue {
-  padding-inline-start: 8px;
-  border-inline-start: 2px solid var(--accent);
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-.research-paper .journal-metadata .paper-metrics { gap: 5px; margin: 0; }
+.research-paper .journal-metadata .paper-metrics { display: contents; }
+.journal-metadata > .publication-venue,
 .journal-metadata .paper-metrics > * {
-  padding: 2px 8px;
+  max-inline-size: 100%;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
-  white-space: nowrap;
+  color: #17131c;
+  font-size: 13px;
+  line-height: 1.3;
 }
-.journal-metadata .paper-metrics > .jcr-quartile { background: var(--accent); color: var(--on-accent); }
+.journal-metadata > .publication-venue { background: #cce5ff; overflow-wrap: anywhere; }
+.journal-metadata .paper-metrics > * { background: #86dad1; white-space: nowrap; }
+.journal-metadata .paper-metrics > .impact-factor { background: #ff9999; }
 .paper-abstract { max-width: 94ch; margin-top: 5px; font-size: 14px; line-height: 1.55; }
 .paper-abstract-text { overflow-wrap: anywhere; }
 .paper-abstract-text--collapsed {
@@ -624,9 +619,6 @@ h1 {
   padding-top: 13px;
 }
 .work-catalogue--plain .patent-record {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px 20px;
   padding: 15px 17px;
   border: 1px solid var(--line);
   border-radius: 11px;
@@ -648,10 +640,6 @@ h1 {
   background: var(--accent-soft);
 }
 .patent-number strong { color: var(--accent); }
-.patent-record .paper-link { white-space: nowrap; }
-@media (max-width: 575px) {
-  .work-catalogue--plain .patent-record { grid-template-columns: minmax(0, 1fr); }
-}
 
 .site-footer {
   margin-top: clamp(36px, 6vw, 60px);
