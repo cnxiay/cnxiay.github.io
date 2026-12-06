@@ -92,11 +92,15 @@
   const datedByline = (names, date) => date
     ? `<div class="work-byline">${names}<span class="work-byline-date">${date}</span></div>`
     : names;
-  const publicationRecord = (paper, paperClass, compact, journal) => {
+  const publicationRecord = (paper, paperClass, compact, groupId) => {
     const titleTag = compact ? "h3" : "h4";
     const previewBib = compact && paper.bib && location.protocol !== "file:";
-    const venue = compact ? paper.bibliographicVenue || paper.venue : paper.venue;
-    const venueLabel = venue ? `<span class="publication-venue">${esc(venue)}</span>` : "";
+    const venue = compact && groupId === "preprints" ? "" : paper.venue;
+    const venueDetail = compact && paper.bibliographicVenue ? ` title="${esc(paper.bibliographicVenue)}"` : "";
+    const venueLabel = venue ? `<span class="publication-venue"${venueDetail}>${esc(venue)}</span>` : "";
+    const metrics = paperMetrics(paper);
+    const ccf = compact && paper.ccf ? `<span class="ccf-rank">CCF ${esc(paper.ccf)}</span>` : "";
+    const badges = venueLabel + metrics + ccf;
     const date = workDate(paper, compact);
     const authors = paperAuthors(paper);
     const abstractId = `abstract-${esc(paper.id)}`;
@@ -104,12 +108,11 @@
     <article class="publication-record ${paperClass}" id="publication-${esc(paper.id)}">
       <div class="publication-record-description">
         <${titleTag} class="paper-title">${esc(paper.title)}</${titleTag}>
-        ${journal ? `<div class="journal-metadata">${venueLabel}${paperMetrics(paper)}</div>` : ""}
+        ${compact && badges ? `<div class="publication-badges">${badges}</div>` : ""}
         ${compact ? datedByline(authors, date) : authors}
-        ${journal ? "" : `<div class="publication-record-meta">${venueLabel}${compact ? "" : date}</div>
-          ${paperMetrics(paper)}`}
+        ${compact ? "" : `<div class="publication-record-meta">${venueLabel}${date}</div>${metrics}`}
       </div>
-      ${journal && paper.abstract ? `<section class="paper-abstract" aria-label="Abstract">
+      ${compact && paper.abstract ? `<section class="paper-abstract" aria-label="Abstract">
         <p class="paper-abstract-text paper-abstract-text--collapsed" id="${abstractId}">${esc(paper.abstract)}</p>
         <button type="button" class="paper-abstract-toggle" data-abstract-toggle aria-expanded="false" aria-controls="${abstractId}">Show more</button>
       </section>` : ""}
@@ -130,7 +133,7 @@
     id: group.id,
     heading: group.heading,
     entries: group.papers,
-    render: paper => publicationRecord(paper, paperClass, compact, compact && group.id === "journals")
+    render: paper => publicationRecord(paper, paperClass, compact, group.id)
   }));
   const renderWorkGroups = (container, groups, {sortAll, headingTag = sortAll ? "h2" : "h3"} = {}) => {
     container.innerHTML = groups.map(group => {
@@ -206,19 +209,17 @@
       .sort((first, second) => first.researchOrder - second.researchOrder)
       .map(patent => ({...patent, type: "Invention patent"})),
     actions: '<button type="button" class="patent-toggle" aria-controls="works-patents" data-patent-toggle hidden>Preview in Chinese</button>',
-    render(patent, dateWithInventors = false) {
+    render(patent, compact = false) {
       const inventors = `<p class="paper-authors patent-inventors">${patentInventors(patent)}</p>`;
       const date = workDate(patent);
       const granted = date ? `Granted ${date}` : "";
+      const number = `<span class="patent-number">Patent No. <strong class="record-number">${esc(patent.number)}</strong></span>`;
       return `
       <article class="publication-record patent-record">
         <div class="publication-record-description">
           <h3 class="paper-title">${patentText(patent.title, patent.titleZh)}</h3>
-          ${dateWithInventors ? datedByline(inventors, granted) : inventors}
-          <div class="patent-meta">
-            <span class="patent-number">Patent No. <strong class="record-number">${esc(patent.number)}</strong></span>
-            ${!dateWithInventors && granted ? `<span>${granted}</span>` : ""}
-          </div>
+          ${compact ? `<div class="publication-badges">${number}</div>${datedByline(inventors, granted)}`
+            : `${inventors}<div class="patent-meta">${number}${granted ? `<span>${granted}</span>` : ""}</div>`}
         </div>
       </article>`;
     }

@@ -309,9 +309,11 @@ window.PROFILE_DATA = {
           "title": "Single-Pass, Depth-Selective Reading for Multi-Aspect Sentiment Analysis",
           "venue": "ACL 2026",
           "bibliographicVenue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "ccf": "A",
           "type": "Conference paper",
           "year": "2026",
           "publicationDate": "2026-07",
+          "abstract": "Aspect-Term Sentiment Analysis (ATSA) in multi-aspect sentences faces a fundamental tradeoff between efficiency and expressiveness. Existing models either re-encode the sentence for each aspect or rely on static use of deep representations, leading to redundant computation and limited adaptivity. We argue that Transformer depth is a costly, queryable resource, and propose DABS, a single-pass inference framework that encodes each sentence once to construct a reusable, depth-ordered substrate. Each aspect then queries this shared representation to selectively read relevant tokens and abstraction levels, without re-encoding. This decouples shared sentence encoding from lightweight, aspect-conditioned readout. Experiments on four ATSA benchmarks show that DABS achieves competitive performance while reducing end-to-end computation by up to 60% in multi-aspect settings (M ≥ 2). Further analyses indicate that adaptive depth querying is most beneficial for linguistically complex cases such as negation and contrast. Code is publicly available at https://github.com/panzhzh/acl-dabs.",
           "authors": [
             "Yan Xia",
             "Zhuangzhuang Pan",
@@ -338,9 +340,11 @@ window.PROFILE_DATA = {
           "title": "DERM: Dynamic Evidence Reliability Modeling for Multimodal Rumor Detection",
           "venue": "ACM Multimedia Asia",
           "bibliographicVenue": "Proceedings of the 7th ACM International Conference on Multimedia in Asia",
+          "ccf": "C",
           "type": "Conference paper",
           "year": "2025",
           "publicationDate": "2025-12-09",
+          "abstract": "Multimodal rumor detection with external evidence faces the challenge of dynamically assessing evidence of varying quality and relevance. We propose Dynamic Evidence Reliability Modeling (DERM), a framework that unifies evidence quality assessment and semantic relevance evaluation through information-theoretic principles. DERM introduces three synergistic components: (1) An information density gating mechanism that distinguishes high-quality evidence via cross-modal consistency; (2) A Semantic Alignment Module that adjusts evidence weights by jointly considering information density and claim-evidence similarity; (3) A multi-objective optimization with alignment regularization that promotes sparse attention while preserving semantic grounding. Experiments on Weibo-MR2 and Twitter-MR2 demonstrate DERM’s state-of-the-art performance. Our method achieves 91.4% and 87.8% accuracy, outperforming the strongest baseline by 0.9 and 0.5 points. Notably, DERM boosts rumor class F1 scores by 0.4 points on both datasets, reaching 88.2% and 75.5%. Visualizations further confirm our design: high-quality evidence receives nearly three times more attention than noisy counterparts, enhancing interpretability.",
           "authors": [
             "Zhuangzhuang Pan",
             "Yan Xia",
@@ -367,6 +371,7 @@ window.PROFILE_DATA = {
           "type": "Preprint",
           "year": "2026",
           "publicationDate": "2026-10-10",
+          "abstract": "Emotion-Cause Pair Extraction (ECPE) requires identifying the causes associated with emotions expressed in a conversation. Accurate extraction can depend on evidence that is not initially available, making it important to decide when further information is worth acquiring. We study agent-guided evidence acquisition for ECPE, where a student agent selectively accesses expert judgments for borderline relations on both sides of its validation-selected F1 decision boundary and revises only queried predictions. Through controlled comparisons under different information-access conditions, we examine how delegation granularity, query selection, and response integration affect prediction quality. At a nominal 10% query rate, selective fusion improves mean pair F1 by 2.64–3.88 points over the student in our main experiments, reaching 65.14 on ECF and 49.74 on MEC4 across model families. Our analysis suggests that greater access does not always translate into better cause identification. These findings motivate acquisition strategies that consider both the relevance of newly available evidence and its effect on prediction revision, providing an empirical basis for more effective and efficient evidence acquisition in ECPE. Code will be released upon acceptance.",
           "authors": [
             "Zhuangzhuang Pan",
             "Yan Xia",
@@ -386,6 +391,7 @@ window.PROFILE_DATA = {
           "type": "Preprint",
           "year": "2026",
           "publicationDate": "2026-05-24",
+          "abstract": "Emotion-Cause Pair Extraction (ECPE) was introduced to explain why an emotion occurs, but this goal is now often reduced to binary pair/non-pair prediction. This proxy is useful for direct-cause extraction, yet easy to overread as evidence grounded emotion explanation. We show that this interpretation is only partially valid. In IEMO-MECP, 90.9% of original positives remain emo-cause and 95.0% of original negatives remain non-pair, confirming that the binary ECPE task is largely preserved. The problem is that direct triggers alone do not constitute a grounded explanation. emo-context, an utterance that helps interpret a target emotion without directly causing it, appears on both sides of the original boundary and is enriched near binary uncertainty, showing that the binary boundary has no stable place for such discourse evidence. Across evaluated ECPE models, direct triggers are recovered more reliably than contextual support. Under shortcut pressure, this imbalance becomes consequential. Binary-trained models assign higher pair scores to nearby lexically similar non-pair candidates than to evidence supported but structurally harder emo-cause and emo-context pairs. Thus, pair scores can reward convenient attributions over grounded explanations. High binary ECPE performance indicates that a model can identify direct triggers; it does not indicate that the model has explained the emotion. Code is publicly available at https://github.com/panzhzh/ECPExsame.",
           "authors": [
             "Zhuangzhuang Pan",
             "Yan Xia",
@@ -406,6 +412,7 @@ window.PROFILE_DATA = {
           "type": "Preprint",
           "year": "2026",
           "publicationDate": "2026-11-21",
+          "abstract": "Multi-criterion LLM judges often evaluate responses without specifying how conflicting criteria resolve, leaving the winner undetermined even under exact criterion scores. Issuing a strict verdict without declaring the required trade-off premise constitutes silent value completion. We introduce TradeoffBench to isolate this failure by separating rule execution from response scoring. On authoritative criterion vectors, six open-weight non-reasoning judges pass all dominance and equality controls yet pick unsupported winners on 9%–81% of 1,345 conflicts. All 577 order-stable choices follow an explicitly banned majority rule. Reasoning-enabled configurations drop anonymous-vector violations to 2 in 9,720 judgments under an explicit rule, yet cannot bridge omitted trade-offs or divergent component scoring. On raw TradeoffBench text with unspecified trade-offs, GPT-6.1-sol omits its completion premise in 29.8% of 400 verified conflicts. Even under an explicit rule on four-rater-consensus MultiPref conflicts, four reasoning judges still issue strict verdicts on 16/45 (GPT-6.1-sol) up to 35/46 and 25/29 (open-weight judges) of valid presentations. We propose identified-first evaluation, decoupling specification support, explicit completion, and target agreement. In MultiPref human-score audits, peer-mean substitution raises directional disagreement from 0.6% to 28.8% on 2,707 shared targets. A single-peer ablation confirms a 29.38-point gap on 2,175 targets, ruling out averaging as the cause. In HUMAINE, declared partial trade-offs add 2.5 percentage points of coverage, yet newly decided pairs incur 3.9% disagreement versus 0.9% for Pareto. Reliable LLM judging therefore requires auditing specification support, declared trade-offs, and human target agreement separately.",
           "authors": [
             "Zhuangzhuang Pan",
             "Yan Xia",
@@ -426,6 +433,7 @@ window.PROFILE_DATA = {
           "type": "Preprint",
           "year": "2026",
           "publicationDate": "2026-11-19",
+          "abstract": "Comparison-based optimization relies on ordinal feedback to minimize an objective when numerical function values are unavailable. Existing sign-based baselines evaluate symmetric perturbation pairs in isolation, retaining only within-pair comparison signs and discarding all cross-pair orderings from the same ranked batch. In this paper, we ask when complete batch rankings provably outperform within-pair signs under an unknown differentiable even nuisance, such as quadratic curvature. We show that reversed cross-pair comparisons cancel shared nuisance offsets algebraically without estimating a Hessian, and introduce an algorithm-agnostic geometric framework characterizing three nested candidate direction sets, namely Mirror, Reverse, and Full. Rather than total curvature magnitude or condition number, we identify the relative shell variation τₐ, defined as the nuisance oscillation range on a radius-a sphere divided by a∥g∥ for gradient g ≠ 0 in d dimensions, as a key quantity governing one-round localization. For a target angular accuracy ε in radians, whenever τₐ ≤ cε/√d for a sufficiently small absolute constant c, one-round Reverse constraints from independent uniform query directions localize every surviving direction within angle ε of the true gradient using Õ(d + √(d/ε)) endpoint evaluations, compared with Θ(d/ε) for sign-only recovery on the same class. This whole-cell guarantee requires no variation bound as input to the decoder and matches a lower bound up to logarithmic factors. Conversely, over well-conditioned positive-definite quadratics with unbounded curvature relative to the gradient scale, complete rankings offer no asymptotic minimax evaluation advantage over signs, even across multiple feedback rounds. Finally, experiments certify strict set separation between Full and Reverse. On two ridge-regression tasks under joint evaluation and feedback-round caps, although Full does not establish an additional optimization benefit beyond reversed cross-pair constraints, Reverse consistently attains lower terminal relative optimization gaps than tuned Mirror and unit-normalized ranking-based zeroth-order stochastic gradient descent (ZO-RankSGD) in separate cohorts.",
           "authors": [
             "Zhuangzhuang Pan",
             "Yan Xia",
