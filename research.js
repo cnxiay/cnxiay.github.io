@@ -3,7 +3,8 @@
   const {publicationGroups, renderWorkGroups, patentGroup} = window.PROFILE_UI;
   const catalogue = document.querySelector("#research-work-groups");
   const sort = document.querySelector("#research-sort");
-  renderWorkGroups(catalogue, [...publicationGroups("research-paper", true), patentGroup], {sortAll: sort});
+  const patents = {...patentGroup, render: patent => patentGroup.render(patent, true)};
+  renderWorkGroups(catalogue, [...publicationGroups("research-paper", true), patents], {sortAll: sort});
 
   catalogue.addEventListener("click", async event => {
     const abstractToggle = event.target.closest("[data-abstract-toggle]");

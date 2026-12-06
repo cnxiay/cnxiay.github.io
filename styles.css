@@ -332,24 +332,10 @@ h1 {
 .research-page { max-width: 960px; font-family: "CV Roboto", var(--sans); }
 .research-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 19px;
-  padding-block: 36px 11px;
-  border-bottom: 2px solid var(--accent);
+  justify-content: flex-end;
+  padding-block: 23px 4px;
 }
-.research-header h1 {
-  margin: 0;
-  color: var(--accent);
-  font-family: inherit;
-  font-size: clamp(25px, 4vw, 32px);
-  font-weight: 700;
-  letter-spacing: .02em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
+.research-header .publication-sort { width: auto; }
 .work-catalogue--plain .publication-group { border: 0; background: transparent; }
 .work-catalogue--plain .publication-toolbar { padding: 12px 0; border-radius: 0; background: transparent; }
 .work-catalogue--plain .publication-group-title {
@@ -359,20 +345,25 @@ h1 {
 }
 .work-catalogue--plain .publication-record { padding: 17px 0 20px; }
 .research-page .publication-toolbar {
-  gap: 0 10px;
+  gap: 0 12px;
   padding: 0;
-  border-bottom: 2px solid var(--accent);
-  background: var(--accent-soft);
+  border-bottom: 1px solid var(--line);
 }
-.research-page .publication-group + .publication-group { margin-top: 25px; }
+.research-page .publication-group + .publication-group { margin-top: clamp(24px, 3.5vw, 36px); }
 .research-page .publication-group-title {
   flex: 1 1 auto;
   font-family: inherit;
-  font-size: clamp(16px, 2vw, 18px);
+  font-size: clamp(20px, 2.7vw, 24px);
   font-weight: 700;
+  line-height: 1.26;
 }
-.research-page .publication-group-title span { margin-inline-start: 0; color: inherit; font-weight: inherit; }
-.research-page .publication-toolbar .patent-toggle { margin: 0 12px 0 0; }
+.research-page .publication-group-title span {
+  margin-inline-start: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
 .publication-group-toggle {
   display: flex;
   align-items: center;
@@ -397,8 +388,8 @@ h1 {
   transform: rotate(45deg);
 }
 .publication-group-toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
-.research-page .publication-group-toggle { min-height: 44px; padding: 10px 14px; gap: 5px; }
-.research-page .publication-group-toggle::after { margin-inline-start: auto; }
+.research-page .publication-group-toggle { min-height: 44px; padding: 8px 0 10px; gap: 8px; }
+.research-page .publication-group-toggle::after { margin-inline-start: auto; border-color: var(--muted); }
 .authors-toggle {
   padding: 0;
   border: 0;
@@ -542,7 +533,23 @@ h1 {
 .research-paper .publication-record-meta,
 .research-paper .paper-metrics { display: inline-flex; margin-top: 3px; vertical-align: baseline; }
 .research-paper .publication-venue { font-weight: 400; }
-.journal-date { margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.research-page .work-byline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-top: 4px;
+}
+.research-page .work-byline .paper-authors { margin-top: 0; overflow-wrap: anywhere; }
+.research-page .work-byline-date {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.research-page .journal-metadata + .work-byline { margin-top: 0; }
 .journal-metadata {
   display: flex;
   flex-wrap: wrap;
