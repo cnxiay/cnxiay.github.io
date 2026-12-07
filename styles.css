@@ -326,7 +326,6 @@ h1 {
   font-size: clamp(21px, 3vw, 26px);
   font-weight: 400;
 }
-.work-catalogue--plain .publication-record { padding: 17px 0 20px; }
 .research-page .publication-toolbar {
   gap: 0 12px;
   padding: 0;
@@ -483,17 +482,15 @@ h1 {
 .featured-paper .paper-links { margin-top: auto; padding-top: 13px; }
 
 .publication-rows { counter-reset: publication-number; }
-.publication-paper { font-family: "CV Roboto", var(--sans); }
-.publication-record.publication-paper,
-.research-page .patent-record {
+.publication-record:is(.publication-paper, .patent-record) {
   position: relative;
   gap: 4px;
   padding: 14px 8px 6px 36px;
   border-top: 0;
+  font-family: "CV Roboto", var(--sans);
   counter-increment: publication-number;
 }
-.publication-paper::before,
-.research-page .patent-record::before {
+:is(.publication-paper, .patent-record)::before {
   content: counter(publication-number) ".";
   position: absolute;
   inset: 14px auto auto 10px;
@@ -502,8 +499,7 @@ h1 {
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
-.publication-paper .paper-title,
-.research-page .patent-record .paper-title { font-size: 16px; font-weight: 700; line-height: 1.45; }
+:is(.publication-paper, .patent-record) .paper-title { font-size: 16px; font-weight: 700; line-height: 1.45; }
 .work-byline {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -543,7 +539,7 @@ h1 {
 .publication-badges > .ccf-rank,
 .publication-badges .paper-metrics > * { background: #86dad1; white-space: nowrap; }
 .publication-badges .paper-metrics > .impact-factor { background: #ff9999; }
-.publication-badges .record-number { color: inherit; }
+.publication-badges .record-number { color: inherit; font-variant-numeric: tabular-nums; }
 .paper-abstract { max-width: 94ch; margin-top: 5px; font-size: 14px; line-height: 1.55; }
 .paper-abstract-text { overflow-wrap: anywhere; }
 .paper-abstract-text--collapsed {
@@ -593,35 +589,7 @@ h1 {
   font-weight: 550;
 }
 .patent-toggle:hover { border-color: var(--accent); background: var(--accent-soft); }
-.record-number { font-variant-numeric: tabular-nums; color: var(--heading); }
-#works-patents {
-  display: grid;
-  gap: 10px;
-  padding-top: 13px;
-}
-.research-page #works-patents { gap: 0; padding-top: 0; }
-.cv-page .patent-record {
-  padding: 15px 17px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface);
-}
-.patent-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 11px;
-  margin-top: 9px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.patent-number {
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--accent-soft);
-}
-.patent-number strong { color: var(--accent); }
+#works-patents { display: grid; }
 
 .site-footer {
   margin-top: clamp(36px, 6vw, 60px);
@@ -688,7 +656,7 @@ h1 {
   letter-spacing: -.025em;
 }
 .cv-contact-card h1 { margin: 0; }
-.cv-main p:not(.publication-paper p) { max-width: 76ch; }
+.cv-main p:not(:is(.publication-paper, .patent-record) p) { max-width: 76ch; }
 .cv-summary-card p { font-size: 16px; line-height: 1.68; }
 .cv-contact {
   display: grid;

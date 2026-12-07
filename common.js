@@ -205,7 +205,7 @@
       .sort((first, second) => first.researchOrder - second.researchOrder)
       .map(patent => ({...patent, type: "Invention patent"})),
     actions: '<button type="button" class="patent-toggle" aria-controls="works-patents" data-patent-toggle hidden>Preview in Chinese</button>',
-    render(patent, compact = false) {
+    render(patent) {
       const inventors = `<p class="paper-authors patent-inventors">${patentInventors(patent)}</p>`;
       const date = workDate(patent);
       const granted = date ? `Granted ${date}` : "";
@@ -214,8 +214,8 @@
       <article class="publication-record patent-record">
         <div class="publication-record-description">
           <h3 class="paper-title">${patentText(patent.title, patent.titleZh)}</h3>
-          ${compact ? `<div class="publication-badges">${number}</div>${datedByline(inventors, granted)}`
-            : `${inventors}<div class="patent-meta">${number}${granted ? `<span>${granted}</span>` : ""}</div>`}
+          <div class="publication-badges">${number}</div>
+          ${datedByline(inventors, granted)}
         </div>
       </article>`;
     }
