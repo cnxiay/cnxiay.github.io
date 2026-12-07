@@ -29,7 +29,7 @@
 
   $("#cv-education-list").innerHTML = entries(data.cv.education);
   $("#cv-experience-list").innerHTML = entries(data.cv.experience);
-  renderWorkGroups($("#cv-paper-groups"), publicationGroups("cv-paper"));
+  renderWorkGroups($("#cv-paper-groups"), publicationGroups({titleTag: "h4"}));
   renderWorkGroups($("#cv-patent-group"), [patentGroup], {headingTag: "h2"});
 
 })();

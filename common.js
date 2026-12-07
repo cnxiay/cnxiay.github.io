@@ -73,7 +73,7 @@
     return `<div class="paper-metrics">
       <span>${esc(index)}</span>
       <span class="impact-factor">IF ${esc(impactFactor)}</span>
-      <strong class="jcr-quartile">JCR ${esc(quartile)}</strong>
+      <span class="jcr-quartile">JCR ${esc(quartile)}</span>
     </div>`;
   };
   const publications = data.publicationGroups.flatMap(group => group.papers);
@@ -92,27 +92,23 @@
   const datedByline = (names, date) => date
     ? `<div class="work-byline">${names}<span class="work-byline-date">${date}</span></div>`
     : names;
-  const publicationRecord = (paper, paperClass, compact, groupId) => {
-    const titleTag = compact ? "h3" : "h4";
-    const previewBib = compact && paper.bib && location.protocol !== "file:";
-    const venue = compact && groupId === "preprints" ? "" : paper.venue;
-    const venueDetail = compact && paper.bibliographicVenue ? ` title="${esc(paper.bibliographicVenue)}"` : "";
+  const publicationRecord = (paper, groupId, titleTag) => {
+    const previewBib = paper.bib && location.protocol !== "file:";
+    const venue = groupId === "preprints" ? "" : paper.venue;
+    const venueDetail = paper.bibliographicVenue ? ` title="${esc(paper.bibliographicVenue)}"` : "";
     const venueLabel = venue ? `<span class="publication-venue"${venueDetail}>${esc(venue)}</span>` : "";
     const metrics = paperMetrics(paper);
-    const ccf = compact && paper.ccf ? `<span class="ccf-rank">CCF ${esc(paper.ccf)}</span>` : "";
+    const ccf = paper.ccf ? `<span class="ccf-rank">CCF ${esc(paper.ccf)}</span>` : "";
     const badges = venueLabel + metrics + ccf;
-    const date = workDate(paper, compact);
-    const authors = paperAuthors(paper);
     const abstractId = `abstract-${esc(paper.id)}`;
     return `
-    <article class="publication-record ${paperClass}" id="publication-${esc(paper.id)}">
+    <article class="publication-record publication-paper" id="publication-${esc(paper.id)}">
       <div class="publication-record-description">
         <${titleTag} class="paper-title">${esc(paper.title)}</${titleTag}>
-        ${compact && badges ? `<div class="publication-badges">${badges}</div>` : ""}
-        ${compact ? datedByline(authors, date) : authors}
-        ${compact ? "" : `<div class="publication-record-meta">${venueLabel}${date}</div>${metrics}`}
+        ${badges ? `<div class="publication-badges">${badges}</div>` : ""}
+        ${datedByline(paperAuthors(paper), workDate(paper, true))}
       </div>
-      ${compact && paper.abstract ? `<section class="paper-abstract" aria-label="Abstract">
+      ${paper.abstract ? `<section class="paper-abstract" aria-label="Abstract">
         <p class="paper-abstract-text paper-abstract-text--collapsed" id="${abstractId}">${esc(paper.abstract)}</p>
         <button type="button" class="paper-abstract-toggle" data-abstract-toggle aria-expanded="false" aria-controls="${abstractId}">Show more</button>
       </section>` : ""}
@@ -129,11 +125,11 @@
     oldest: sortByDate,
     type: (first, second) => first.type.localeCompare(second.type)
   };
-  const publicationGroups = (paperClass, compact = false) => data.publicationGroups.map(group => ({
+  const publicationGroups = ({titleTag = "h3"} = {}) => data.publicationGroups.map(group => ({
     id: group.id,
     heading: group.heading,
     entries: group.papers,
-    render: paper => publicationRecord(paper, paperClass, compact, group.id)
+    render: paper => publicationRecord(paper, group.id, titleTag)
   }));
   const renderWorkGroups = (container, groups, {sortAll, headingTag = sortAll ? "h2" : "h3"} = {}) => {
     container.innerHTML = groups.map(group => {
@@ -242,6 +238,37 @@
     esc, icon, lineIcon, paperLinks, paperAuthors, paperMeta,
     publicationGroups, renderWorkGroups, featuredWorks, patentGroup, fileUrl, documentLink
   };
+  document.addEventListener("click", async event => {
+    const abstractToggle = event.target.closest("[data-abstract-toggle]");
+    if (abstractToggle) {
+      const expanded = abstractToggle.getAttribute("aria-expanded") === "false";
+      const abstract = document.getElementById(abstractToggle.getAttribute("aria-controls"));
+      abstract.classList.toggle("paper-abstract-text--collapsed", !expanded);
+      abstractToggle.setAttribute("aria-expanded", String(expanded));
+      abstractToggle.textContent = expanded ? "Show less" : "Show more";
+      return;
+    }
+    const button = event.target.closest("[data-bib-src]");
+    if (!button) return;
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const expanded = panel.hidden;
+    panel.hidden = !expanded;
+    button.setAttribute("aria-expanded", String(expanded));
+    if (!expanded || panel.dataset.bibState) return;
+
+    const code = panel.querySelector("code");
+    panel.dataset.bibState = "loading";
+    code.textContent = "Loading BibTeX…";
+    try {
+      const response = await fetch(button.dataset.bibSrc);
+      if (!response.ok) throw new Error("BibTeX unavailable");
+      code.textContent = (await response.text()).trim();
+      panel.dataset.bibState = "loaded";
+    } catch {
+      code.textContent = "Preview unavailable. Use the download link below.";
+      delete panel.dataset.bibState;
+    }
+  });
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-authors-toggle]");
     if (!button) return;

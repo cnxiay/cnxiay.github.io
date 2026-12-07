@@ -306,23 +306,6 @@ h1 {
 }
 .paper-author-with-role:hover .paper-author-tooltip,
 .paper-author-with-role:focus-visible .paper-author-tooltip { visibility: visible; }
-.paper-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 10px;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.jcr-quartile {
-  padding: 1px 6px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  font-weight: 700;
-}
 .publication-group {
   border: 1px solid var(--line);
   border-radius: 13px;
@@ -462,17 +445,6 @@ h1 {
 }
 .publication-record + .publication-record { border-top: 1px solid var(--line); }
 .publication-record .paper-title { font-size: 17px; line-height: 1.45; }
-.publication-record-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-.publication-record-meta > * + *::before { content: "·"; margin-right: 8px; }
-.publication-venue { color: var(--heading); font-weight: 600; }
 .publication-record-description .paper-authors { margin-top: 6px; font-size: 14px; line-height: 1.55; }
 .publication-record .paper-links { margin-top: 0; }
 .publication-record .paper-link { max-width: 100%; min-width: 0; }
@@ -481,7 +453,6 @@ h1 {
 @media (max-width: 520px) {
   .publication-toolbar, .publication-record { padding-inline: 13px; }
   .publication-sort { width: 100%; justify-content: space-between; }
-  .publication-record-meta { font-size: 13px; }
 }
 
 @media print {
@@ -511,15 +482,18 @@ h1 {
 .paper-link:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
 .featured-paper .paper-links { margin-top: auto; padding-top: 13px; }
 
-.research-page .publication-rows { counter-reset: publication-number; }
-.research-page :is(.research-paper, .patent-record) {
+.publication-rows { counter-reset: publication-number; }
+.publication-paper { font-family: "CV Roboto", var(--sans); }
+.publication-record.publication-paper,
+.research-page .patent-record {
   position: relative;
   gap: 4px;
   padding: 14px 8px 6px 36px;
   border-top: 0;
   counter-increment: publication-number;
 }
-.research-page :is(.research-paper, .patent-record)::before {
+.publication-paper::before,
+.research-page .patent-record::before {
   content: counter(publication-number) ".";
   position: absolute;
   inset: 14px auto auto 10px;
@@ -528,16 +502,17 @@ h1 {
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
-.research-page .publication-record .paper-title { font-size: 16px; font-weight: 700; line-height: 1.45; }
-.research-page .work-byline {
+.publication-paper .paper-title,
+.research-page .patent-record .paper-title { font-size: 16px; font-weight: 700; line-height: 1.45; }
+.work-byline {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 0 12px;
   margin-top: 4px;
 }
-.research-page .work-byline .paper-authors { margin-top: 0; color: var(--text); overflow-wrap: anywhere; }
-.research-page .work-byline-date {
+.work-byline .paper-authors { margin-top: 0; color: var(--text); overflow-wrap: anywhere; }
+.work-byline-date {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
@@ -599,9 +574,9 @@ h1 {
   transform: translateY(-1px) rotate(45deg);
 }
 .paper-abstract-toggle[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
-.research-paper .paper-links { gap: 2px 12px; }
-.research-paper .paper-link { min-height: 32px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; }
-.research-paper .paper-link:hover { text-decoration: underline; }
+.publication-paper .paper-links { gap: 2px 12px; }
+.publication-paper .paper-link { min-height: 32px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; }
+.publication-paper .paper-link:hover { text-decoration: underline; }
 
 @media (max-width: 850px) {
   .featured-list { grid-template-columns: minmax(0, 1fr); }
@@ -713,7 +688,7 @@ h1 {
   letter-spacing: -.025em;
 }
 .cv-contact-card h1 { margin: 0; }
-.cv-main p { max-width: 76ch; }
+.cv-main p:not(.publication-paper p) { max-width: 76ch; }
 .cv-summary-card p { font-size: 16px; line-height: 1.68; }
 .cv-contact {
   display: grid;
