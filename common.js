@@ -26,7 +26,11 @@
     code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
     sentiment: '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm4 7a3.5 3.5 0 0 0 6 0M9 9h.01M15 9h.01"/>',
     causality: '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M6 9.5v4a3.5 3.5 0 0 0 3.5 3.5h6M13 8h6m-3-3 3 3-3 3"/>',
-    multimodal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-14 6h2l2-3 3 6 2-3h2"/>'
+    multimodal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-14 6h2l2-3 3 6 2-3h2"/>',
+    video: '<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>',
+    visitor: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.5"/><path d="M5.5 15a2.5 2.5 0 0 1 5 0M13 10h5m-5 4h5"/>',
+    education: '<path d="m2.5 9.5 9.5-5 9.5 5-9.5 5-9.5-5ZM6 12v4.5a10 10 0 0 0 12 0V12m3.5-2.5V16"/>',
+    award: '<circle cx="12" cy="8.5" r="5"/><path d="m8.5 12-2 8 5.5-2.5 5.5 2.5-2-8M12 6.8v3.4m-1.7-1.7h3.4"/>'
   };
   const lineIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
   const paperResources = [["doi", "DOI"], ["bib", "BibTeX"], ["pdf", "PDF"], ["code", "Code"]];
@@ -205,17 +209,17 @@
       .sort((first, second) => first.researchOrder - second.researchOrder)
       .map(patent => ({...patent, type: "Invention patent"})),
     actions: '<button type="button" class="patent-toggle" aria-controls="works-patents" data-patent-toggle hidden>Preview in Chinese</button>',
-    render(patent) {
+    render(patent, {card = false} = {}) {
       const inventors = `<p class="paper-authors patent-inventors">${patentInventors(patent)}</p>`;
       const date = workDate(patent);
       const granted = date ? `Granted ${date}` : "";
       const number = `<span class="patent-number">Patent No. <strong class="record-number">${esc(patent.number)}</strong></span>`;
       return `
-      <article class="publication-record patent-record">
+      <article class="publication-record patent-record ${card ? "patent-card" : "patent-row"}">
         <div class="publication-record-description">
           <h3 class="paper-title">${patentText(patent.title, patent.titleZh)}</h3>
-          <div class="publication-badges">${number}</div>
-          ${datedByline(inventors, granted)}
+          ${card ? `${inventors}<div class="patent-meta">${number}${granted ? `<span>${granted}</span>` : ""}</div>`
+            : `<div class="publication-badges">${number}</div>${datedByline(inventors, granted)}`}
         </div>
       </article>`;
     }
@@ -319,7 +323,7 @@
   const storage = {get(key){try{return localStorage.getItem(key);}catch{return null;}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
   let theme = storage.get('yan-xia-theme') === 'dark' ? 'dark' : 'light';
   const themeToggle = $("#theme-toggle");
-  const titles = {home:"Research & Academic Profile", research:"Research", cv:"CV"};
+  const titles = {home:"Research & Academic Profile", research:"Research", projects:"Projects & Awards", cv:"CV"};
   document.title = `Yan Xia · ${titles[$("#main").dataset.page]}`;
   const update = () => {
     document.documentElement.dataset.theme = theme;

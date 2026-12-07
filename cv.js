@@ -30,6 +30,7 @@
   $("#cv-education-list").innerHTML = entries(data.cv.education);
   $("#cv-experience-list").innerHTML = entries(data.cv.experience);
   renderWorkGroups($("#cv-paper-groups"), publicationGroups({titleTag: "h4"}));
-  renderWorkGroups($("#cv-patent-group"), [patentGroup], {headingTag: "h2"});
+  const patentCards = {...patentGroup, render: patent => patentGroup.render(patent, {card: true})};
+  renderWorkGroups($("#cv-patent-group"), [patentCards], {headingTag: "h2"});
 
 })();
